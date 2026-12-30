@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 362" width="1200" height="362" role="img" aria-labelledby="title desc">
+<title id="title">Acceso privado a Nextcloud</title>
+<desc id="desc">El cliente usa HTTPS sobre Tailscale. Serve termina TLS y Apache valida el acceso antes de Nextcloud. La base de datos solo opera en el invitado.</desc>
+<style>
+text{fill:#f3f9ff;font-family:"Segoe UI",Arial,sans-serif;font-weight:600}
+.h{font-size:32px}.key{font:700 17px Consolas,monospace;letter-spacing:2px;fill:#5fe3cb}.name{font-size:23px}.sub{font-size:18px;font-weight:400;fill:#c5d5e5}
+.packet{stroke-dasharray:7 18;animation:move 1.6s linear infinite}
+@keyframes move{to{stroke-dashoffset:-50}}
+@media(prefers-reduced-motion:reduce){.packet{animation:none}}
+</style>
+<rect width="1200" height="362" rx="18" fill="#081727"/>
+<text x="42" y="49" class="key">SEGURIDAD  /  FLUJO DE UNA PETICIÓN</text>
+<text x="42" y="98" class="h">Desde el teléfono hasta los archivos</text>
+<rect x="334" y="127" width="822" height="190" rx="18" fill="#0e263c" stroke="#39627b" stroke-dasharray="7 5"/>
+<text x="358" y="162" class="key">CONTENEDOR DE LA NUBE</text>
+<path d="M90 239H1110" stroke="#254359" stroke-width="6"/>
+<path d="M90 239H1110" stroke="#62f0d4" stroke-width="4" class="packet"/>
+<g transform="translate(42,184)">
+<rect width="222" height="110" rx="11" fill="#112339" stroke="#4a9caa" stroke-width="2"/>
+<text x="19" y="35" class="name">Cliente</text><text x="19" y="65" class="sub">Android o PC</text><text x="19" y="90" class="sub">VPN conectada</text></g>
+<g transform="translate(361,184)">
+<rect width="222" height="110" rx="11" fill="#112339" stroke="#4a9caa" stroke-width="2"/>
+<text x="19" y="35" class="name">Tailscale Serve</text><text x="19" y="65" class="sub">HTTPS · 443</text><text x="19" y="90" class="sub">Nombre privado</text></g>
+<g transform="translate(634,184)">
+<rect width="222" height="110" rx="11" fill="#112339" stroke="#4a9caa" stroke-width="2"/>
+<text x="19" y="35" class="name">Apache</text><text x="19" y="65" class="sub">Identidad e IP</text><text x="19" y="90" class="sub">Proxy local</text></g>
+<g transform="translate(907,184)">
+<rect width="222" height="110" rx="11" fill="#112339" stroke="#ff9d50" stroke-width="2"/>
+<text x="19" y="35" class="name">Nextcloud</text><text x="19" y="65" class="sub">Usuario y TOTP</text><text x="19" y="90" class="sub">Datos + MariaDB</text></g>
+<text x="42" y="337" class="sub">La ruta HTTPS termina en la nube. El NAS y la administración de Proxmox permanecen en la red local.</text>
+</svg>
