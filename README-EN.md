@@ -2,11 +2,15 @@
 
 [Español](README.md) · [Hardware](docs/inventario.md) · [Security](docs/seguridad.md) · [Evidence](tests/galeria.md) · [Scripts](scripts/README.md)
 
-# A ten-service homelab on 4 GiB of RAM
+# Proxmox VE Homelab · Ten services on 4 GiB of RAM
 
-A Dell Inspiron 5559 was already serving files through Samba. The goal was to add a private document cloud, browser utilities, file transfer, project checks and automation while keeping the NAS independent. The machine has an Intel Core i5-6200U, two cores, four threads and a single 1 TB hard drive.
+I turned a Dell Inspiron 5559 into **a private cloud and a lab for infrastructure and security**. I wanted to keep my files at home, access them from my phone, and learn to manage the services I use every day with the hardware I already had.
 
-Seven new unprivileged Debian 13.6 containers run on Proxmox VE 9.2.3. Their combined memory limits reach 4,864 MiB on a host with 3,805 MiB usable. That constraint determines when to start the résumé editor, where document conversion runs and which services should stay available when leaving home.
+The laptop was already serving files on my home network. To open a document or upload a photo while away from home, I installed Nextcloud and set up private HTTPS access through Tailscale. I can now reach my cloud from Android while keeping the NAS and the Proxmox console on my home network.
+
+I then added tools to convert documents, transfer files, detect exposed credentials in my projects, and practice automation with Ansible. I grouped the ten services into **seven unprivileged LXC containers**. With just 4 GiB of RAM, I can keep the cloud available and start the more demanding applications when I need them.
+
+> **To explore the lab without installing anything**, extract the ZIP and open [index.html](index.html). It includes diagrams, images you can enlarge, and test results. To use the services, start with the [step-by-step guide in Spanish](docs/servicios.md).
 
 ## Service boundaries
 
