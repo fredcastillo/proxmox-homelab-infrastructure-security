@@ -40,11 +40,3 @@ Los límites máximos suman 4864 MiB para los invitados nuevos. El nodo informó
 La última lectura de LVM después de las pruebas indicó 7,25 % de datos y 0,48 % de metadatos. El aprovisionamiento fino consume bloques a medida que se escriben. Hay que vigilar ambos porcentajes y considerar cualquier instantánea o volumen nuevo. El espacio del sistema anfitrión, los bloques de LVM y el espacio libre que muestran los sistemas de archivos corresponden a capas distintas.
 
 Dentro de la nube, ext4 informó de 236,05 GiB de capacidad y 223,66 GiB disponibles para el servicio tras la ampliación. La aplicación muestra **200 GB** de cuota, verificados como 214 748 364 800 bytes. La cuota limita la cuenta. Las versiones, la papelera, el sistema y la base de datos también consumen disco.
-
-## Límites de acceso
-
-- [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) ofrece Nextcloud por HTTPS dentro de la red privada. Funnel, el anuncio de subredes y el uso del nodo como salida están desactivados. El certificado identifica el nombre DNS en registros públicos de transparencia.
-- El servidor web valida el nombre, el esquema HTTPS, la identidad de Tailscale y las direcciones de dos dispositivos. El filtro se aplica al destino. La política general de Tailscale no se modificó. El [proxy inverso de Nextcloud](https://docs.nextcloud.com/server/stable/admin_manual/configuration_server/reverse_proxy_configuration.html) solo confía en el intermediario local.
-- La cuenta ordinaria tiene TOTP activo.
-- El NAS permanece local. No se montaron directorios de Samba en los invitados nuevos. Las acciones del analizador se ejecutan con una cuenta limitada. El portal sirve enlaces estáticos sin tokens administrativos.
-- Durante esta fase no se preparó un destino de copia independiente ni se ensayó una restauración. Un fallo físico puede afectar a todos los servicios.
