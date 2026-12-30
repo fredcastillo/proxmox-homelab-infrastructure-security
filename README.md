@@ -9,7 +9,7 @@
 [![Ansible Core](https://img.shields.io/badge/Ansible-2.19.11-853a35?style=flat-square&logo=ansible)](docs/operacion.md)
 [![46 capturas](https://img.shields.io/badge/Evidencias-46_imágenes-087568?style=flat-square)](tests/galeria.md)
 
-[**Arquitectura**](docs/arquitectura.md) · [**Seguridad**](docs/seguridad.md) · [**Operación**](docs/operacion.md) · [**Galería**](tests/galeria.md) · [**Manual**](docs/servicios.md) · [English](README-EN.md)
+[**Por dónde empezar**](#por-dónde-empezar) · [**Arquitectura**](docs/arquitectura.md) · [**Seguridad**](docs/seguridad.md) · [**Operación**](docs/operacion.md) · [**Galería**](tests/galeria.md) · [**Manual**](docs/servicios.md) · [English](README-EN.md)
 
 </div>
 
@@ -21,7 +21,36 @@ El portátil ya funcionaba como servidor de archivos en la red local. Para poder
 
 A partir de ahí amplié el laboratorio con herramientas para convertir documentos, transferir archivos, detectar credenciales expuestas en mis proyectos y practicar automatización con Ansible. Organicé los diez servicios en **siete contenedores LXC sin privilegios**. Con solo 4 GiB de RAM, puedo mantener la nube disponible y encender las aplicaciones más exigentes cuando las necesito.
 
-> **Para recorrer el laboratorio sin instalar nada**, descomprime el ZIP y abre [index.html](index.html). Encontrarás los diagramas, las capturas ampliables y los resultados. Para operar los servicios, empieza por la [guía paso a paso](docs/servicios.md).
+## Por dónde empezar
+
+**Si tienes cinco minutos**, mira [los diez servicios](#qué-hace-cada-servicio), el [diagrama de la red](#topología-y-límites-de-confianza) y [los tres resultados medidos](#tres-decisiones-con-resultados-medibles). Para explorar las 46 capturas sin conexión, descarga el ZIP del repositorio, descomprímelo y abre [index.html](index.html).
+
+**Para entender cómo funciona el conjunto**, sigue este orden.
+
+1. **Elige una tarea.** En el [manual de servicios](docs/servicios.md) puedes seguir un caso completo, como subir un archivo desde Android y abrirlo en el PC.
+2. **Ubica cada aplicación.** El [inventario](docs/inventario.md) describe el portátil y sus límites. La [arquitectura](docs/arquitectura.md) muestra cómo se reparten la memoria, el disco y la red.
+3. **Sigue el montaje.** El [despliegue](docs/despliegue.md) explica el orden de instalación. La [guía de seguridad](docs/seguridad.md) indica quién puede llegar a cada servicio.
+4. **Comprueba los resultados.** Compara la [matriz de pruebas](tests/README.md) con la [galería](tests/galeria.md). Para repetir una comprobación, consulta los [scripts y sus requisitos](scripts/README.md).
+5. **Aprende a operarlo.** La [gestión de servicios](docs/gestion-servicios.md) explica qué conviene encender y cuándo apagarlo. La [guía de operación](docs/operacion.md) reúne los comandos.
+
+## Qué hace cada servicio
+
+Pulsa el nombre de una aplicación para ir a su ejemplo en el manual. Los números coinciden con sus secciones.
+
+| Nº | Servicio | Para qué lo uso |
+|---:|---|---|
+| 01 | [Homepage](docs/servicios.md#1-homepage) | Panel de inicio con los ocho accesos del laboratorio en una sola página. |
+| 02 | [OmniTools](docs/servicios.md#2-omnitools) | Colección de utilidades web para transformar datos, texto e imágenes. Aquí convierto JSON a CSV. |
+| 03 | [BentoPDF](docs/servicios.md#3-bentopdf) | Herramientas para unir, dividir y convertir documentos. El PC procesa la conversión de Word a PDF. |
+| 04 | [OliveTin y Gitleaks](docs/servicios.md#4-olivetin-y-gitleaks) | Panel de análisis que ejecuta Gitleaks para detectar posibles credenciales en una copia del proyecto. |
+| 05 | [PairDrop](docs/servicios.md#5-pairdrop) | Transferencia puntual de archivos entre dos navegadores de la red local. |
+| 06 | [Tailscale](docs/servicios.md#6-tailscale) | Red privada que permite a mis dispositivos autorizados llegar a Nextcloud desde fuera de casa. |
+| 07 | [Nextcloud](docs/servicios.md#7-nextcloud) | Nube personal con 200 GiB de cuota para guardar y consultar archivos desde el móvil y el PC. |
+| 08 | [Semaphore UI](docs/servicios.md#8-semaphore-ui) | Panel para organizar tareas de Ansible y revisar sus resultados. El inventario de ensayo solo incluye el propio contenedor. |
+| 09 | [Reactive Resume](docs/servicios.md#9-reactive-resume) | Editor de currículums con plantillas, historial de versiones y exportación a PDF y Word. |
+| 10 | [UpSnap](docs/servicios.md#10-upsnap) | Panel de encendido remoto para equipos compatibles con Wake-on-LAN. Falta probarlo con un equipo físico. |
+
+**¿PairDrop o Nextcloud?** Para pasar una foto entre dos dispositivos conectados en casa, uso PairDrop. Para guardarla en mi servidor y consultarla otro día desde fuera, uso Nextcloud con Tailscale.
 
 ## Tres decisiones con resultados medibles
 
@@ -86,16 +115,9 @@ El caso de PairDrop obligó a separar tres preguntas. ¿Se puede abrir la págin
 
 > **Límite de disponibilidad.** El NAS y la nube comparten un único HDD. Sus volúmenes y permisos están separados, pero una avería del disco afectaría a ambos. El laboratorio carece de una restauración independiente verificada. Las interfaces que siguen en HTTP se reservan para material de ensayo.
 
-## Cómo estudiar o repetir el trabajo
+## Estructura del repositorio
 
-| Objetivo | Punto de entrada |
-|---|---|
-| Entender el hardware y las versiones | [Inventario](docs/inventario.md) · [Capacidad](docs/arquitectura.md) |
-| Diseñar un entorno similar | [Despliegue por etapas](docs/despliegue.md) · [Seguridad](docs/seguridad.md) |
-| Administrarlo día a día | [Manual de los diez servicios](docs/servicios.md) · [Comandos de operación](docs/operacion.md) |
-| Planificar cambios o recuperar servicio | [Gestión del servicio](docs/gestion-servicios.md) · [Historial técnico](CHANGELOG.md) |
-| Reproducir una medición | [Scripts y requisitos](scripts/README.md) · [Matriz de resultados](tests/README.md) |
-| Revisar código y procedencia | [Criterios de publicación](SECURITY.md) · [Componentes y créditos](docs/creditos.md) |
+[Historial de cambios](CHANGELOG.md) · [Criterios de publicación](SECURITY.md) · [Componentes y créditos](docs/creditos.md)
 
 ```text
 homelab-proxmox/
