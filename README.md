@@ -15,9 +15,11 @@
 
 # Homelab Proxmox VE · Diez servicios con 4 GiB de RAM
 
-El Dell Inspiron 5559 ya alojaba un NAS con 350 GiB de datos asignados. Quería acceder a mis documentos desde Android, convertir archivos, revisar proyectos y practicar automatización sin depender de un segundo servidor. El reto era conservar el NAS, decidir qué debía permanecer encendido y evitar que el acceso remoto a una carpeta diera acceso al resto de la red.
+Convertí un Dell Inspiron 5559 en **una nube privada y un laboratorio de infraestructura y seguridad**. Mi objetivo era mantener mis archivos en casa, acceder a ellos desde el móvil y aprender a administrar los servicios que uso a diario con los recursos que ya tenía.
 
-La decisión que más cambió el diseño fue separar **disponibilidad** de **capacidad instalada**. Los siete contenedores nuevos suman 4.864 MiB de límites de RAM. El nodo tiene 3.805 MiB utilizables. La nube se mantiene activa cuando hace falta acceso remoto, el editor de CV se inicia por sesión y las conversiones pesadas se ejecutan en la estación de trabajo.
+El portátil ya funcionaba como servidor de archivos en la red local. Para poder abrir un documento o subir una foto desde fuera de casa, instalé Nextcloud y configuré el acceso privado por HTTPS con Tailscale. Así puedo entrar en mi nube desde Android mientras el NAS y la consola de Proxmox siguen dentro de la red doméstica.
+
+A partir de ahí amplié el laboratorio con herramientas para convertir documentos, transferir archivos, detectar credenciales expuestas en mis proyectos y practicar automatización con Ansible. Organicé los diez servicios en **siete contenedores LXC sin privilegios**. Con solo 4 GiB de RAM, puedo mantener la nube disponible y encender las aplicaciones más exigentes cuando las necesito.
 
 > **Para recorrer el laboratorio sin instalar nada**, descomprime el ZIP y abre [index.html](index.html). Encontrarás los diagramas, las capturas ampliables y los resultados. Para operar los servicios, empieza por la [guía paso a paso](docs/servicios.md).
 
