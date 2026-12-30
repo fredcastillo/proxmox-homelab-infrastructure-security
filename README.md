@@ -122,7 +122,6 @@ El repositorio contiene el diseño, los procedimientos y los scripts de validaci
 ## 👨‍💻 Autor
 
 **Fred Castillo**
-
 *Tecnólogo en Seguridad Informática*<br>
 *Red Team | Seguridad Ofensiva*
 
